@@ -1,0 +1,8 @@
+*.key
+*.mnemonic
+.env
+.env*.local
+node_modules/
+.next/
+coverage/
+.deploy/

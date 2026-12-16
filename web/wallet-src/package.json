@@ -1,0 +1,17 @@
+{
+  "name": "tavern-commons-wallet",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Builds web/wallet.js: a browser key + signer for Tavern Commons (no wallet extension needed).",
+  "scripts": {
+    "build": "esbuild entry.js --bundle --minify --format=iife --target=es2020 --alias:crypto=./crypto-shim.js --inject:./buffer-shim.js --outfile=../wallet.js"
+  },
+  "dependencies": {
+    "@gnolang/gno-js-client": "4.1.0",
+    "@gnolang/tm2-js-client": "4.0.0",
+    "buffer": "6.0.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.0"
+  }
+}

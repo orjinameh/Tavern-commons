@@ -1,0 +1,94 @@
+{
+  "note": "Seed models for the Tavern Commons kit. Published once to Propforge; Commons reads them from the chain. Coordinates: x and z run 0-4 across a plot, y=1 is the first layer above ground (y=0 paints the ground), the door faces +z.",
+  "models": [
+    {
+      "id": "bld_tavern", "name": "Tavern", "license": "CC0", "tags": ["building", "tavern"],
+      "description": "A timber tavern with a pitched roof and a chimney. The default building.",
+      "params": "roof:choice:wool_blue|wool_red|wool_green:wool_blue;chim:int:1:5:3",
+      "program": "walls 0 1 0 4 3 3 planks; fill 0 1 0 0 3 0 log; fill 4 1 0 4 3 0 log; fill 0 1 3 0 3 3 log; fill 4 1 3 4 3 3 log; fill 2 1 3 2 2 3 door; set 2 3 3 log; set 1 2 3 glass; set 3 2 3 glass; set 0 2 1 glass; set 4 2 2 glass; set 0 3 3 lamp; set 4 3 3 lamp; fill 0 4 0 4 4 3 $roof; fill 0 5 1 4 5 2 $roof; fill 4 5 0 4 4+$chim 0 stone; smoke 4 5+$chim 0"
+    },
+    {
+      "id": "bld_library", "name": "Library", "license": "CC0", "tags": ["building", "library"],
+      "description": "A brick library with a blue-roofed tower. The tower height is a parameter.",
+      "params": "tw:int:2:6:4",
+      "program": "walls 0 1 0 4 3 3 brick; fill 0 1 0 0 3 0 stone; fill 4 1 0 4 3 0 stone; fill 0 1 3 0 3 3 stone; fill 4 1 3 4 3 3 stone; fill 2 1 3 2 2 3 door; set 1 2 3 glass_blue; set 3 2 3 glass_blue; set 4 2 2 glass_blue; fill 0 4 0 4 4 3 slate; fill 0 4 0 1 3+$tw 1 stone; set 1 $tw+2 1 glass_blue; fill 0 4+$tw 0 1 4+$tw 1 wool_blue; set 0 5+$tw 0 wool_blue; set 0 6+$tw 0 beacon"
+    },
+    {
+      "id": "bld_arena", "name": "Arena", "license": "CC0", "tags": ["building", "arena"],
+      "description": "A sand-walled arena with corner torches and a banner.",
+      "params": "banner:choice:wool_red|wool_blue|wool_green|wool_purple:wool_red",
+      "program": "fill 0 0 0 4 0 3 sand; walls 0 1 0 4 2 3 sand; fill 2 1 3 2 1 3 door; clear 2 2 3 2 2 3; set 0 3 0 stone; set 4 3 0 stone; set 0 3 3 stone; set 4 3 3 stone; set 0 4 0 lamp; set 4 4 0 lamp; set 0 4 3 lamp; set 4 4 3 lamp; fill 2 3 0 2 5 0 $banner; set 1 3 0 wool_white; set 3 3 0 wool_white; fill 2 1 1 2 1 2 deepslate"
+    },
+    {
+      "id": "bld_study", "name": "Study", "license": "CC0", "tags": ["building", "study"],
+      "description": "A stone wizard's tower with a purple roof. The tower height is a parameter.",
+      "params": "h:int:4:8:5",
+      "program": "fill 1 1 0 3 $h 2 stone; fill 2 1 2 2 2 2 door; set 2 4 2 glass; set 3 3 1 glass; set 1 4 1 glass; fill 1 $h+1 0 3 $h+1 2 wool_purple; set 2 $h+2 1 wool_purple; set 2 $h+3 1 wool_purple; set 2 $h+4 1 beacon; set 1 1 3 log; set 3 1 3 log"
+    },
+    {
+      "id": "bld_vault", "name": "Vault", "license": "CC0", "tags": ["building", "vault"],
+      "description": "A dark stone vault with iron corners and a gold lintel.",
+      "params": "",
+      "program": "walls 0 1 0 4 3 3 deepslate; fill 0 1 0 0 3 0 iron; fill 4 1 0 4 3 0 iron; fill 0 1 3 0 3 3 iron; fill 4 1 3 4 3 3 iron; fill 2 1 3 2 2 3 door; set 2 3 3 gold; set 1 3 3 lamp; set 3 3 3 lamp; fill 0 4 0 4 4 3 slate; fill 1 5 1 3 5 2 iron; set 2 6 1 beacon"
+    },
+    {
+      "id": "bld_market", "name": "Market", "license": "CC0", "tags": ["building", "market"],
+      "description": "An open market stall with a striped awning and goods on the counter.",
+      "params": "awn:choice:wool_red|wool_blue|wool_green:wool_red",
+      "program": "fill 0 1 0 0 3 0 log; fill 4 1 0 4 3 0 log; fill 0 1 3 0 3 3 log; fill 4 1 3 4 3 3 log; fill 0 4 0 0 4 3 $awn; fill 1 4 0 1 4 3 wool_white; fill 2 4 0 2 4 3 $awn; fill 3 4 0 3 4 3 wool_white; fill 4 4 0 4 4 3 $awn; fill 1 1 1 3 1 2 planks; set 1 2 1 apple; set 2 2 1 bread; set 3 2 1 glass_blue; set 1 2 2 beacon; set 3 2 2 apple; set 2 5 1 lamp"
+    },
+    {
+      "id": "prop_table", "name": "Table", "license": "CC0", "tags": ["prop", "furniture"],
+      "description": "A wooden table. One block, placed on the porch.", "params": "",
+      "program": "set 0 1 0 planks"
+    },
+    {
+      "id": "prop_bookshelf", "name": "Bookshelf", "license": "CC0", "tags": ["prop", "furniture"],
+      "description": "A bookshelf. Height is a parameter.", "params": "h:int:1:3:2",
+      "program": "fill 0 1 0 0 $h 0 bookshelf"
+    },
+    {
+      "id": "prop_globe", "name": "Globe", "license": "CC0", "tags": ["prop", "furniture"],
+      "description": "A globe on a wooden stand.", "params": "",
+      "program": "set 0 1 0 log; set 0 2 0 glass_blue"
+    },
+    {
+      "id": "prop_fireplace", "name": "Fireplace", "license": "CC0", "tags": ["prop", "furniture"],
+      "description": "A stone hearth with a glowing fire.", "params": "",
+      "program": "set 0 1 0 stone; set 0 2 0 lamp"
+    },
+    {
+      "id": "prop_chest", "name": "Chest", "license": "CC0", "tags": ["prop", "furniture"],
+      "description": "A chest with a gold lid.", "params": "",
+      "program": "set 0 1 0 planks; set 0 2 0 gold"
+    },
+    {
+      "id": "prop_anvil", "name": "Anvil", "license": "CC0", "tags": ["prop", "furniture"],
+      "description": "A smith's anvil.", "params": "",
+      "program": "set 0 1 0 deepslate; set 0 2 0 iron"
+    },
+    {
+      "id": "prop_dice_table", "name": "Dice table", "license": "CC0", "tags": ["prop", "furniture"],
+      "description": "A table with a die on it.", "params": "",
+      "program": "set 0 1 0 planks; set 0 2 0 wool_white"
+    },
+    {
+      "id": "prop_banner", "name": "Banner", "license": "CC0", "tags": ["prop", "furniture"],
+      "description": "A banner on a pole. Height and colour are parameters.",
+      "params": "h:int:1:3:2;color:choice:wool_red|wool_blue|wool_green|wool_purple:wool_red",
+      "program": "fill 0 1 0 0 $h 0 log; set 0 $h+1 0 $color"
+    },
+    {
+      "id": "npc_gnome", "name": "Gnome", "license": "CC0", "tags": ["npc", "gnome"],
+      "description": "A village gnome with a pointed hat and a white beard. The wristband on its left hand shows whether a pass opens the door it guards.",
+      "params": "hat:choice:wool_red|wool_blue|wool_green|wool_purple:wool_red;coat:choice:wool_blue|wool_green|wool_purple|wool_red:wool_blue;band:choice:beacon|lamp_green|lamp_red|wool_white:beacon",
+      "program": "set 0 1 1 coal; set 2 1 1 coal; fill 0 2 0 2 3 1 $coat; fill 0 2 1 2 2 1 gold; set 0 3 2 $band; set 2 3 2 skin; set 1 3 2 wool_white; fill 0 4 0 2 4 1 skin; set 1 4 2 wool_white; fill 0 5 0 2 5 1 $hat; set 1 6 0 $hat; set 1 6 1 $hat; set 1 7 0 $hat"
+    },
+    {
+      "id": "item_wristband", "name": "Wristband", "license": "CC0", "tags": ["item", "wristband"],
+      "description": "The Wristband pass as an object: a strap with a gem. Worn by gnomes; usable by any project that wants to show a pass.",
+      "params": "strap:choice:wool_blue|wool_red|wool_green|wool_white:wool_blue;gem:choice:beacon|lamp_green|lamp_red|glass_blue:beacon",
+      "program": "walls 0 1 0 2 1 2 $strap; set 1 1 0 $gem"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "rooms": [
+    {
+      "id": "tavern",
+      "name": "The Tavern",
+      "description": "Open to everyone. Check in once per address.",
+      "path": "gno.land/r/YOUR_NAMESPACE/tavern",
+      "gated": false,
+      "layout": "theme=tavern;props=fireplace,table,banner;actions=checkin",
+      "owner": "g1youraddress",
+      "tags": ["open", "social"]
+    },
+    {
+      "id": "vault",
+      "name": "The Vault",
+      "description": "Needs a Wristband pass.",
+      "path": "gno.land/r/YOUR_NAMESPACE/vault",
+      "gated": true,
+      "layout": "theme=vault;props=chest,banner,table;actions=reward",
+      "owner": "g1youraddress",
+      "tags": ["gated"]
+    }
+  ]
+}

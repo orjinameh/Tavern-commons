@@ -1,0 +1,3 @@
+# Gno workspace marker for the Tavern Commons packages.
+# Each package declares its own gnomod.toml; this file lets `gno` resolve the
+# local gno.land/p and gno.land/r packages from this checkout.
